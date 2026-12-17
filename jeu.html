@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="fr" data-theme="luxury">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Le jeu | Mafia: The Old Country</title>
+  <link rel="icon" type="image/avif" href="./assets/logo-D8SMGIUg.avif" />
+  <script type="module" crossorigin src="./assets/main-BGtuARSw.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/main-DyjnCNo5.css">
+</head>
+
+<body data-barba="wrapper" class="flex min-h-screen flex-col font-texte">
+  <header>
+    <div class="navbar bg-base-100 shadow-sm">
+      <div class="navbar-start">
+        <details class="dropdown md:hidden" id="menu-mobile">
+          <summary class="btn btn-ghost btn-circle" aria-label="Ouvrir le menu">
+            <span class="icon-menu"></span>
+          </summary>
+          <ul class="menu dropdown-content z-10 w-48 rounded-box bg-base-200 shadow-sm">
+            <li><a href="./index.html" data-page="accueil">Accueil</a></li>
+            <li><a href="./jeu.html" data-page="jeu" class="menu-active" aria-current="page">Le jeu</a></li>
+            <li><a href="./contact.html" data-page="contact">Contact</a></li>
+          </ul>
+        </details>
+        <a href="./index.html" id="logo">
+          <img id="image" src="./assets/logo-D8SMGIUg.avif" alt="Retour à l'accueil" class="h-10 w-auto" />
+        </a>
+      </div>
+      <nav class="navbar-center hidden md:flex" aria-label="Navigation principale">
+        <ul class="menu menu-horizontal gap-2 px-1">
+          <li><a href="./index.html" data-page="accueil">Accueil</a></li>
+          <li><a href="./jeu.html" data-page="jeu" class="menu-active" aria-current="page">Le jeu</a></li>
+          <li><a href="./contact.html" data-page="contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="navbar-end gap-2">
+        <button type="button" class="btn btn-ghost btn-circle" id="btn-lecture" aria-label="Activer la musique">
+          <span class="icon-play"></span>
+        </button>
+
+        <label class="swap swap-rotate btn btn-ghost btn-circle">
+          <input type="checkbox" class="theme-controller" value="epoque1900" aria-label="Activer le thème clair" />
+          <span class="swap-off icon-sun"></span>
+          <span class="swap-on icon-moon"></span>
+        </label>
+      </div>
+    </div>
+    <audio id="musique" src="./assets/italian-BqSUtCqE.mp3" loop preload="none"></audio>
+  </header>
+  <main data-barba="container" data-barba-namespace="jeu" class="grow">
+    <div id="page-jeu" class="mx-auto max-w-6xl px-4 py-16 space-y-24 overflow-x-clip">
+
+      <!-- 1. Concept et univers -->
+      <section id="concept" aria-labelledby="titre-concept">
+        <h1 id="titre-concept" class="text-4xl md:text-5xl font-bold font-titre text-center" data-anim="titre">Le
+          concept et
+          l'univers</h1>
+        <p class="mx-auto mt-6 max-w-3xl text-center text-lg" data-anim="texte">
+          Sicile, début des années 1900. Enzo Favara travaille depuis l'enfance dans une mine de soufre.
+          Le jour où il s'en échappe, la famille de Don Torrisi lui offre un toit, un travail et une chance
+          de devenir quelqu'un. Mais entrer dans la famille a un prix.
+        </p>
+
+        <div class="mt-10 grid gap-6 md:grid-cols-3" data-anim="cartes">
+          <article class="card bg-base-200 border border-base-300">
+            <div class="card-body">
+              <h2 class="card-title">Une histoire d'origine</h2>
+              <p>Le jeu raconte les débuts de la mafia, bien avant les autres jeux de la série. On peut y jouer sans
+                connaître les précédents.</p>
+            </div>
+          </article>
+          <article class="card bg-base-200 border border-base-300">
+            <div class="card-body">
+              <h2 class="card-title">Action et infiltration</h2>
+              <p>À la troisième personne, on alterne fusillades, duels au couteau, approche discrète, conduite et
+                courses à cheval.</p>
+            </div>
+          </article>
+          <article class="card bg-base-200 border border-base-300">
+            <div class="card-body">
+              <h2 class="card-title">Un récit linéaire</h2>
+              <p>Un prologue et 14 chapitres suivent l'ascension d'Enzo, entre loyauté envers le Don et amour pour
+                Isabella.</p>
+            </div>
+          </article>
+        </div>
+
+        <dl class="mt-10 grid grid-cols-2 gap-6 text-center md:grid-cols-4" data-anim="cartes">
+          <div>
+            <dt class="text-sm">Studio</dt>
+            <dd class="text-xl font-bold">Hangar 13</dd>
+          </div>
+          <div>
+            <dt class="text-sm">Éditeur</dt>
+            <dd class="text-xl font-bold">2K</dd>
+          </div>
+          <div>
+            <dt class="text-sm">Sortie</dt>
+            <dd class="text-xl font-bold">Août 2025</dd>
+          </div>
+          <div>
+            <dt class="text-sm">Plateformes</dt>
+            <dd class="text-xl font-bold">PC, PS5, Xbox Series</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- 2. Personnages (galerie PhotoSwipe) -->
+      <section id="personnages" aria-labelledby="titre-personnages">
+        <h2 id="titre-personnages" class="text-4xl font-bold font-titre text-center" data-anim="titre">Les personnages
+        </h2>
+        <p class="mx-auto mt-6 max-w-3xl text-center text-lg" data-anim="texte">Cliquez sur un portrait pour l'agrandir.
+        </p>
+
+        <div id="galerie" data-barba-prevent="all" data-anim="cartes"
+          class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+
+          <a href="./capture/mafia_the_old_country_cesare.avif" data-pswp-width="1920" data-pswp-height="1080"
+            class="grid justify-items-center gap-2">
+            <img src="./assets/mafia_the_old_country_cesare_mini-DufrzKYH.avif" alt="Portrait de Cesare" loading="lazy"
+              class="rounded-box">
+            <div class="badge badge-primary badge-xl">Cesare</div>
+          </a>
+
+          <a href="./capture/mafia_the_old_country_don.avif" data-pswp-width="1920" data-pswp-height="1080"
+            class="grid justify-items-center gap-2">
+            <img src="./assets/mafia_the_old_country_don_mini-tN-aZbtI.avif" alt="Portrait du Don" loading="lazy"
+              class="rounded-box">
+            <div class="badge badge-primary badge-xl">Don</div>
+          </a>
+
+          <a href="./capture/mafia_the_old_country_enzo.avif" data-pswp-width="1920" data-pswp-height="1080"
+            class="grid justify-items-center gap-2">
+            <img src="./assets/mafia_the_old_country_enzo_mini-CWkY6xxs.avif" alt="Portrait de Enzo" loading="lazy"
+              class="rounded-box">
+            <div class="badge badge-primary badge-xl">Enzo</div>
+          </a>
+
+          <a href="./capture/mafia_the_old_country_isabella.avif" data-pswp-width="1920" data-pswp-height="1080"
+            class="grid justify-items-center gap-2">
+            <img src="./assets/mafia_the_old_country_isabella_mini-D9syWAUN.avif" alt="Portrait de Isabella"
+              loading="lazy" class="rounded-box">
+            <div class="badge badge-primary badge-xl">Isabella</div>
+          </a>
+
+          <a href="./capture/mafia_the_old_country_luca.avif" data-pswp-width="1920" data-pswp-height="1080"
+            class="grid justify-items-center gap-2">
+            <img src="./assets/mafia_the_old_country_luca_mini-DQ4-sFTI.avif" alt="Portrait de Luca" loading="lazy"
+              class="rounded-box">
+            <div class="badge badge-primary badge-xl">Luca</div>
+          </a>
+
+          <a href="./capture/mafia_the_old_country_tino.avif" data-pswp-width="1920" data-pswp-height="1080"
+            class="grid justify-items-center gap-2">
+            <img src="./assets/mafia_the_old_country_tino_mini-CKk7lhuf.avif" alt="Portrait de Tino" loading="lazy"
+              class="rounded-box">
+            <div class="badge badge-primary badge-xl">Tino</div>
+          </a>
+
+        </div>
+      </section>
+
+      <!-- 3. Parcours du joueur -->
+      <section id="parcours" aria-labelledby="titre-parcours">
+        <h2 id="titre-parcours" class="text-4xl font-bold font-titre text-center" data-anim="titre">Le parcours du
+          joueur</h2>
+        <p class="mx-auto mt-6 max-w-3xl text-center text-lg" data-anim="texte">
+          L'aventure traverse la Valle Dorata, une vallée sicilienne fictive, puis mène jusqu'à Palerme.
+          Voici les principales zones, dans l'ordre de l'histoire.
+        </p>
+
+        <!-- Pelle animée avec GSAP (voir src/gsap.js) -->
+        <div class="mt-10 flex flex-col items-center gap-4 text-center">
+          <button type="button" id="btn-pelle" class="btn btn-ghost h-auto p-8 text-primary"
+            aria-label="Creuser avec la pelle">
+            <svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"
+              class="lucide lucide-shovel overflow-visible" aria-hidden="true">
+              <g id="terre" fill="currentColor" stroke="none">
+                <circle cx="4" cy="21" r="0.5" opacity="0" />
+                <circle cx="5" cy="21.5" r="0.35" opacity="0" />
+                <circle cx="3" cy="21.5" r="0.4" opacity="0" />
+                <circle cx="6" cy="21" r="0.3" opacity="0" />
+                <circle cx="4.5" cy="22" r="0.45" opacity="0" />
+                <circle cx="5.5" cy="22" r="0.3" opacity="0" />
+              </g>
+              <g id="pelle">
+                <path
+                  d="M21.56 4.56a1.5 1.5 0 0 1 0 2.122l-.47.47a3 3 0 0 1-4.212-.03 3 3 0 0 1 0-4.243l.44-.44a1.5 1.5 0 0 1 2.121 0z" />
+                <path
+                  d="M3 22a1 1 0 0 1-1-1v-3.586a1 1 0 0 1 .293-.707l3.355-3.355a1.205 1.205 0 0 1 1.704 0l3.296 3.296a1.205 1.205 0 0 1 0 1.704l-3.355 3.355a1 1 0 0 1-.707.293z" />
+                <path d="m9 15 7.879-7.878" />
+              </g>
+            </svg>
+          </button>
+          <audio id="son-pelle" src="./assets/pelle-CM04Tpgc.mp3" preload="auto"></audio>
+          <p>Cliquez sur la pelle pour creuser comme Enzo dans la mine.</p>
+        </div>
+
+        <ul class="timeline timeline-vertical timeline-snap-icon max-md:timeline-compact mt-10" id="zones">
+          <li>
+            <div class="timeline-middle"><span class="badge badge-primary">1</span></div>
+            <div class="timeline-start mb-10 md:text-end zone">
+              <p class="text-sm italic">Prologue</p>
+              <h3 class="text-xl font-bold">La mine de Collezolfo</h3>
+              <p>Galeries étroites, gaz et soufre. On y apprend à se déplacer, à se cacher et à se battre.</p>
+            </div>
+            <hr class="bg-primary" />
+          </li>
+          <li>
+            <hr class="bg-primary" />
+            <div class="timeline-middle"><span class="badge badge-primary">2</span></div>
+            <div class="timeline-end mb-10 zone">
+              <p class="text-sm italic">Chapitre 1</p>
+              <h3 class="text-xl font-bold">Le domaine Torrisi</h3>
+              <p>La villa et ses vignes deviennent le refuge d'Enzo. Il y travaille pour le Don et rencontre la famille.
+              </p>
+            </div>
+            <hr class="bg-primary" />
+          </li>
+          <li>
+            <hr class="bg-primary" />
+            <div class="timeline-middle"><span class="badge badge-primary">3</span></div>
+            <div class="timeline-start mb-10 md:text-end zone">
+              <p class="text-sm italic">Chapitre 2</p>
+              <h3 class="text-xl font-bold">San Celeste</h3>
+              <p>La ville au cœur du jeu, avec ses ruelles, ses commerces et son église. Enzo y court le Palio, une
+                course de chevaux.</p>
+            </div>
+            <hr class="bg-primary" />
+          </li>
+          <li>
+            <hr class="bg-primary" />
+            <div class="timeline-middle"><span class="badge badge-primary">4</span></div>
+            <div class="timeline-end mb-10 zone">
+              <p class="text-sm italic">Chapitre 3</p>
+              <h3 class="text-xl font-bold">La campagne et le port</h3>
+              <p>Fermes, carrière et entrepôts. Enzo collecte l'argent de la protection.</p>
+            </div>
+            <hr class="bg-primary" />
+          </li>
+          <li>
+            <hr class="bg-primary" />
+            <div class="timeline-middle"><span class="badge badge-primary">5</span></div>
+            <div class="timeline-start mb-10 md:text-end zone">
+              <p class="text-sm italic">Chapitre 4</p>
+              <h3 class="text-xl font-bold">Les ruines antiques</h3>
+              <p>Une balade à cheval vers un temple en montagne, sur un territoire où rôdent des bandits.</p>
+            </div>
+            <hr class="bg-primary" />
+          </li>
+          <li>
+            <hr class="bg-primary" />
+            <div class="timeline-middle"><span class="badge badge-primary">6</span></div>
+            <div class="timeline-end mb-10 zone">
+              <p class="text-sm italic">Chapitre 11</p>
+              <h3 class="text-xl font-bold">La tonnara</h3>
+              <p>Une pêcherie de thon au bord de la mer, choisie pour une rencontre entre familles rivales.</p>
+            </div>
+            <hr class="bg-primary" />
+          </li>
+          <li>
+            <hr class="bg-primary" />
+            <div class="timeline-middle"><span class="badge badge-primary">7</span></div>
+            <div class="timeline-start mb-10 md:text-end zone">
+              <p class="text-sm italic">Chapitre 12</p>
+              <h3 class="text-xl font-bold">L'opéra de Palerme</h3>
+              <p>Loges dorées en haut, passages souterrains en bas. Une mission d'infiltration dans la grande ville.</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 4. Contrôles -->
+      <section id="controles" aria-labelledby="titre-controles">
+        <h2 id="titre-controles" class="text-4xl font-bold font-titre text-center" data-anim="titre">Les contrôles</h2>
+        <p class="mx-auto mt-6 max-w-3xl text-center text-lg" data-anim="texte">
+          Commandes par défaut à pied. Sur PC, les touches du clavier peuvent être changées dans les options.
+        </p>
+
+        <div class="mt-10 overflow-x-auto rounded-box border border-base-300 bg-base-200">
+          <table class="table" id="table-controles">
+            <thead>
+              <tr>
+                <th scope="col">Action</th>
+                <th scope="col">Clavier et souris</th>
+                <th scope="col">PlayStation 5</th>
+                <th scope="col">Xbox Series</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Se déplacer</th>
+                <td class="whitespace-nowrap"><kbd class="kbd">W</kbd> <kbd class="kbd">A</kbd> <kbd class="kbd">S</kbd>
+                  <kbd class="kbd">D</kbd>
+                </td>
+                <td class="whitespace-nowrap"><kbd class="kbd">Stick gauche</kbd></td>
+                <td class="whitespace-nowrap"><kbd class="kbd">Stick gauche</kbd></td>
+              </tr>
+              <tr>
+                <th scope="row">Courir</th>
+                <td class="whitespace-nowrap"><kbd class="kbd">Maj</kbd></td>
+                <td class="whitespace-nowrap"><kbd class="kbd">L3</kbd></td>
+                <td class="whitespace-nowrap"><kbd class="kbd">LS</kbd></td>
+              </tr>
+              <tr>
+                <th scope="row">S'accroupir</th>
+                <td class="whitespace-nowrap"><kbd class="kbd">C</kbd></td>
+                <td class="whitespace-nowrap"><kbd class="kbd">R3</kbd></td>
+                <td class="whitespace-nowrap"><kbd class="kbd">RS</kbd></td>
+              </tr>
+              <tr>
+                <th scope="row">Sauter un obstacle, grimper</th>
+                <td class="whitespace-nowrap"><kbd class="kbd">Espace</kbd></td>
+                <td class="whitespace-nowrap"><kbd class="kbd">Triangle</kbd></td>
+                <td class="whitespace-nowrap"><kbd class="kbd">Y</kbd></td>
+              </tr>
+              <tr>
+                <th scope="row">Se mettre à couvert</th>
+                <td class="whitespace-nowrap"><kbd class="kbd">Ctrl gauche</kbd></td>
+                <td class="whitespace-nowrap"><kbd class="kbd">Croix</kbd></td>
+                <td class="whitespace-nowrap"><kbd class="kbd">A</kbd></td>
+              </tr>
+              <tr>
+                <th scope="row">Viser</th>
+                <td class="whitespace-nowrap"><kbd class="kbd">Clic droit</kbd></td>
+                <td class="whitespace-nowrap"><kbd class="kbd">L2</kbd></td>
+                <td class="whitespace-nowrap"><kbd class="kbd">LT</kbd></td>
+              </tr>
+              <tr>
+                <th scope="row">Tirer</th>
+                <td class="whitespace-nowrap"><kbd class="kbd">Clic gauche</kbd></td>
+                <td class="whitespace-nowrap"><kbd class="kbd">R2</kbd></td>
+                <td class="whitespace-nowrap"><kbd class="kbd">RT</kbd></td>
+              </tr>
+              <tr>
+                <th scope="row">Recharger</th>
+                <td class="whitespace-nowrap"><kbd class="kbd">R</kbd></td>
+                <td class="whitespace-nowrap"><kbd class="kbd">Carré</kbd></td>
+                <td class="whitespace-nowrap"><kbd class="kbd">X</kbd></td>
+              </tr>
+              <tr>
+                <th scope="row">Corps à corps</th>
+                <td class="whitespace-nowrap"><kbd class="kbd">Q</kbd></td>
+                <td class="whitespace-nowrap"><kbd class="kbd">Rond</kbd></td>
+                <td class="whitespace-nowrap"><kbd class="kbd">B</kbd></td>
+              </tr>
+              <tr>
+                <th scope="row">Lancer</th>
+                <td class="whitespace-nowrap"><kbd class="kbd">Bouton souris 3</kbd></td>
+                <td class="whitespace-nowrap"><kbd class="kbd">R1</kbd></td>
+                <td class="whitespace-nowrap"><kbd class="kbd">RB</kbd></td>
+              </tr>
+              <tr>
+                <th scope="row">Interagir</th>
+                <td class="whitespace-nowrap"><kbd class="kbd">E</kbd></td>
+                <td class="whitespace-nowrap"><kbd class="kbd">Carré</kbd></td>
+                <td class="whitespace-nowrap"><kbd class="kbd">X</kbd></td>
+              </tr>
+              <tr>
+                <th scope="row">Se soigner (bandage)</th>
+                <td class="whitespace-nowrap"><kbd class="kbd">F</kbd></td>
+                <td class="whitespace-nowrap"><kbd class="kbd">Croix directionnelle bas</kbd></td>
+                <td class="whitespace-nowrap"><kbd class="kbd">Croix directionnelle bas</kbd></td>
+              </tr>
+              <tr>
+                <th scope="row">Instinct</th>
+                <td class="whitespace-nowrap"><kbd class="kbd">Bouton souris 4</kbd></td>
+                <td class="whitespace-nowrap"><kbd class="kbd">Croix directionnelle haut</kbd></td>
+                <td class="whitespace-nowrap"><kbd class="kbd">Croix directionnelle haut</kbd></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+  </main>
+  <footer class="footer footer-center bg-base-100 text-base-content p-4">
+    <div>
+      <p>Projet étudiant réalisé par Ammar Mrini.</p>
+      <p>Techniques d'intégration multimédia, Collège Montmorency.</p>
+      <p>Non affilié aux titulaires des droits.</p>
+    </div>
+  </footer>
+</body>
+
+</html>
